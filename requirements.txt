@@ -3,3 +3,5 @@ faiss-cpu
 pandas
 numpy
 requests
+fastapi
+uvicorn

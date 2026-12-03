@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Historia Naturalis</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>Historia Naturalis</h1>
+      <p class="sub">Ask Pliny the Elder. Every answer is drawn from his <em>Natural History</em> (Bostock &amp; Riley).</p>
+    </div>
+    <div class="controls">
+      <span id="status" class="status" title="Local model status">checking…</span>
+      <label class="k" title="How many passages to retrieve for each question">
+        Passages <input id="k" type="number" min="1" max="15" value="5">
+      </label>
+    </div>
+  </header>
+
+  <main id="chat" class="chat" aria-live="polite">
+    <section id="empty" class="empty">
+      <p>Try one of these:</p>
+      <div class="suggestions">
+        <button>Are elephants intelligent?</button>
+        <button>What is amber and where does it come from?</button>
+        <button>How do bees govern themselves?</button>
+        <button>What remedies do you know for a toothache?</button>
+      </div>
+    </section>
+  </main>
+
+  <form id="form" class="composer">
+    <textarea id="q" rows="1" placeholder="Ask Pliny about the natural world…" required></textarea>
+    <button id="send" type="submit">Ask</button>
+  </form>
+
+  <template id="tpl-turn">
+    <article class="turn">
+      <div class="question"></div>
+      <div class="answer"><div class="body"><span class="thinking">Searching the books…</span></div></div>
+      <details class="sources" hidden>
+        <summary>Sources <span class="count"></span></summary>
+        <ol class="source-list"></ol>
+      </details>
+    </article>
+  </template>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
